@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Vocabulary Practice — B1</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F0E8;
+    --surface: #FDFAF4;
+    --surface2: #EDE8DC;
+    --accent: #2D5A3D;
+    --accent-light: #E8F0EA;
+    --accent2: #C4531A;
+    --accent2-light: #FAEAE0;
+    --text: #1C1C1A;
+    --text2: #5C5A54;
+    --text3: #9C9A94;
+    --border: rgba(28,28,26,0.12);
+    --border2: rgba(28,28,26,0.2);
+    --red: #B83232;
+    --red-light: #FAEAEA;
+    --green: #2D5A3D;
+    --green-light: #E8F0EA;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--accent);
+    color: white;
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.07);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -60px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 30px solid rgba(255,255,255,0.05);
+  }
+  .header-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  header p {
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  /* TABS */
+  .tab-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 14px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text2);
+    background: transparent;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .tab:hover { color: var(--text); background: var(--surface2); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--bg); }
+  .tab .tab-num {
+    display: inline-block;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--surface2);
+    font-size: 11px;
+    line-height: 20px;
+    text-align: center;
+    margin-right: 6px;
+    font-weight: 600;
+  }
+  .tab.active .tab-num { background: var(--accent-light); color: var(--accent); }
+
+  /* MAIN */
+  main { padding: 1.5rem; max-width: 700px; margin: 0 auto; }
+  .activity { display: none; }
+  .activity.active { display: block; }
+
+  .act-header { margin-bottom: 1.25rem; }
+  .act-header h2 { font-family: 'DM Serif Display', serif; font-size: 22px; font-weight: 400; color: var(--text); margin-bottom: 4px; }
+  .act-header p { font-size: 13px; color: var(--text2); }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  /* FILL */
+  .q-number { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; }
+  .sentence { font-size: 16px; line-height: 1.8; color: var(--text); margin-bottom: 8px; }
+  .ua-hint { font-size: 12px; color: var(--text3); font-style: italic; margin-bottom: 14px; }
+  .hint-text { font-size: 12px; color: var(--text3); margin-top: 6px; }
+  input[type=text] {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input[type=text]:focus { border-color: var(--accent); }
+  input[type=text]:disabled { opacity: 0.7; }
+
+  .btn {
+    display: inline-block;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.13s;
+  }
+  .btn:hover { background: var(--surface2); }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+  .btn-primary:hover { background: #234a31; }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    display: none;
+  }
+  .feedback.correct { background: var(--green-light); color: var(--green); display: block; }
+  .feedback.wrong { background: var(--red-light); color: var(--red); display: block; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
+  .progress-txt { font-size: 13px; color: var(--text3); }
+
+  /* MCQ */
+  .situation-box {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .stem { font-size: 14px; color: var(--text2); margin-bottom: 12px; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    text-align: left;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .opt-btn:hover:not(:disabled) { background: var(--surface2); border-color: var(--accent); }
+  .opt-btn.correct-ans { background: var(--green-light); border-color: var(--green); color: var(--green); font-weight: 500; }
+  .opt-btn.wrong-ans { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+  /* MATCH */
+  .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .match-col-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
+  .match-items { display: flex; flex-direction: column; gap: 6px; }
+  .match-item {
+    padding: 10px 14px;
+    font-size: 13px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+    transition: all 0.12s;
+    line-height: 1.4;
+  }
+  .match-item:hover { background: var(--surface2); }
+  .match-item.selected { border-color: var(--accent2); background: var(--accent2-light); color: var(--accent2); font-weight: 500; }
+  .match-item.matched { border-color: var(--green); background: var(--green-light); color: var(--green); pointer-events: none; font-weight: 500; }
+  .match-item.error { border-color: var(--red); background: var(--red-light); color: var(--red); }
+  .match-footer { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .match-score { font-size: 13px; color: var(--text2); }
+
+  /* STORY */
+  .story-body {
+    font-size: 15px;
+    line-height: 2.2;
+    color: var(--text);
+  }
+  .story-input {
+    display: inline-block;
+    width: 155px;
+    padding: 2px 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    border: none;
+    border-bottom: 2px solid var(--border2);
+    background: transparent;
+    color: var(--text);
+    outline: none;
+    vertical-align: bottom;
+    transition: border-color 0.15s;
+  }
+  .story-input:focus { border-bottom-color: var(--accent); }
+  .story-input.correct-s { border-bottom-color: var(--green); color: var(--green); font-weight: 500; }
+  .story-input.wrong-s { border-bottom-color: var(--red); color: var(--red); }
+  .hint-box {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text2);
+    margin: 1rem 0;
+    line-height: 1.7;
+  }
+  .hint-box strong { color: var(--text); }
+
+  /* SCORE BADGE */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  @media (max-width: 500px) {
+    header h1 { font-size: 22px; }
+    .match-cols { grid-template-columns: 1fr; }
+    main { padding: 1rem; }
+    .tab { min-width: 90px; font-size: 12px; padding: 12px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-label">English · B1 Level</p>
+  <h1>Health &amp; Body<br>Vocabulary Practice</h1>
+  <p>4 activities · 20 expressions</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="showTab('fill')"><span class="tab-num">1</span>Fill in blanks</button>
+  <button class="tab" onclick="showTab('mcq')"><span class="tab-num">2</span>Multiple choice</button>
+  <button class="tab" onclick="showTab('match')"><span class="tab-num">3</span>Matching</button>
+  <button class="tab" onclick="showTab('story')"><span class="tab-num">4</span>Story</button>
+</div>
+
+<main>
+
+  <!-- ===== ACTIVITY 1: FILL IN THE BLANKS ===== -->
+  <div id="act-fill" class="activity active">
+    <div class="act-header">
+      <h2>Fill in the blanks</h2>
+      <p>Complete each sentence with the correct word or phrase.</p>
+    </div>
+    <div id="fill-card"></div>
+    <div class="nav-row" style="margin-top:1rem">
+      <button class="btn" onclick="fillNav(-1)">← Back</button>
+      <span class="progress-txt" id="fill-prog"></span>
+      <button class="btn" onclick="fillNav(1)">Next →</button>
+    </div>
+  </div>
+
+  <!-- ===== ACTIVITY 2: MCQ ===== -->
+  <div id="act-mcq" class="activity">
+    <div class="act-header">
+      <h2>Multiple choice</h2>
+      <p>Read the situation and choose the best health expression.</p>
+    </div>
+    <div id="mcq-card"></div>
+    <div class="nav-row" style="margin-top:1rem">
+      <button class="btn" onclick="mcqNav(-1)">← Back</button>
+      <span class="progress-txt" id="mcq-prog"></span>
+      <button class="btn" onclick="mcqNav(1)">Next →</button>
+    </div>
+  </div>
+
+  <!-- ===== ACTIVITY 3: MATCHING ===== -->
+  <div id="act-match" class="activity">
+    <div class="act-header">
+      <h2>Matching</h2>
+      <p>Click an English expression, then click its Ukrainian translation.</p>
+    </div>
+    <div class="card">
+      <div class="match-cols">
+        <div>
+          <p class="match-col-label">English</p>
+          <div class="match-items" id="match-left"></div>
+        </div>
+        <div>
+          <p class="match-col-label">Ukrainian</p>
+          <div class="match-items" id="match-right"></div>
+        </div>
+      </div>
+      <div class="match-footer">
+        <button class="btn" onclick="initMatch()">Reset</button>
+        <span class="match-score" id="match-score"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACTIVITY 4: STORY ===== -->
+  <div id="act-story" class="activity">
+    <div class="act-header">
+      <h2>Story gap-fill</h2>
+      <p>Read the story and type the missing expressions.</p>
+    </div>
+    <div class="card">
+      <p class="story-body" id="story-body"></p>
+    </div>
+    <div class="hint-box">
+      <strong>Word bank:</strong> catch a flu &nbsp;·&nbsp; have a sore throat &nbsp;·&nbsp; feel weak &nbsp;·&nbsp; my whole body aches &nbsp;·&nbsp; feel sick &nbsp;·&nbsp; the doctor had some tests &nbsp;·&nbsp; take pills &nbsp;·&nbsp; feel depressed
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="checkStory()">Check answers</button>
+      <button class="btn" onclick="resetStory()">Reset</button>
+      <span id="story-score" style="font-size:13px;color:var(--text2)"></span>
+    </div>
+    <div class="feedback" id="story-fb"></div>
+  </div>
+
+</main>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────
+
+const fillData = [
+  { sentence: "After the long hike in the sun, I started to _______.", answer: "feel weak", hint: "feel ___", ua: "Почуватися слабким" },
+  { sentence: "She loves skincare products that _______ on her skin.", answer: "have an instant effect", hint: "have an ___ ___", ua: "Коли процедури діють миттєво" },
+  { sentence: "Every spring he _______. His eyes water constantly.", answer: "suffers from allergies", hint: "suffer from ___", ua: "Страждати від алергії" },
+  { sentence: "I forgot my umbrella and now I think I'm going to _______.", answer: "catch a cold", hint: "catch a ___", ua: "Застудитися" },
+  { sentence: "After the gym my legs _______. I can barely walk.", answer: "have sore muscles", hint: "have sore ___", ua: "Мати болючі м'язи" },
+  { sentence: "The child was left in the car too long and _______.", answer: "got a sunstroke", hint: "get a ___", ua: "Отримати сонячний удар" },
+  { sentence: "He _______ three times in the night.", answer: "was sick", hint: "___ sick (vomiting)", ua: "Мене нудило" },
+  { sentence: "_______ since this morning — I need to see a doctor.", answer: "my whole body aches", hint: "___ whole body ___", ua: "Усе тіло болить" },
+  { sentence: "Before giving a prescription, _______.", answer: "the doctor had some tests", hint: "the doctor had some ___", ua: "Лікар провів аналізи" },
+  { sentence: "She scratched her arm on the rose bush and now she has _______.", answer: "sore skin", hint: "sore ___", ua: "Подразнена шкіра" },
+];
+
+const mcqData = [
+  { q: "I felt terrible at the party and had to leave early.", stem: "Which symptom is most likely?", opts: ["I was bleeding badly", "I felt sick", "I had a rash", "I got a sunstroke"], ans: 1 },
+  { q: "Tom stayed outside all day without a hat in July.", stem: "What probably happened to him?", opts: ["He caught a flu", "He felt depressed", "He got a sunstroke", "He had sore muscles"], ans: 2 },
+  { q: "After three days of rain and wet shoes, Maria started sneezing non-stop.", stem: "She probably...", opts: ["caught a cold", "had a rash", "was bleeding", "had a sore throat"], ans: 0 },
+  { q: "The doctor looked at her arm and said the red spots were nothing serious.", stem: "She had...", opts: ["sore muscles", "a rash", "a sore throat", "weakness"], ans: 1 },
+  { q: "He couldn't swallow his food properly and his neck hurt.", stem: "He had...", opts: ["a rash", "sore skin", "a sore throat", "a sunstroke"], ans: 2 },
+  { q: "She sat by the window all day, not eating, not speaking, not answering calls.", stem: "She felt...", opts: ["depressed", "sick", "weak", "a rash"], ans: 0 },
+  { q: "The doctor needed to know what was wrong before prescribing anything.", stem: "So the doctor...", opts: ["took pills", "had some tests done", "felt weak", "caught a flu"], ans: 1 },
+  { q: "He fell off his bike and scraped his knee badly on the road.", stem: "His knee was...", opts: ["bleeding badly", "having a rash", "feeling sick", "aching"], ans: 0 },
+  { q: "After 100 squats at the gym, she couldn't walk properly the next day.", stem: "She had...", opts: ["sore skin", "a rash", "sore muscles", "a sunstroke"], ans: 2 },
+  { q: "It was hard for her to breathe because of all the pollen in the air.", stem: "She probably...", opts: ["was bleeding", "had a sunstroke", "suffered from allergies", "was sick"], ans: 2 },
+];
+
+const matchPairs = [
+  { en: "catch a flu", ua: "підхопити грип" },
+  { en: "feel weak", ua: "почуватися слабким" },
+  { en: "have a sore throat", ua: "мати біль у горлі" },
+  { en: "suffer from allergies", ua: "страждати від алергії" },
+  { en: "feel depressed", ua: "почуватися пригніченим" },
+  { en: "take pills", ua: "приймати таблетки" },
+  { en: "have a rash", ua: "мати висип" },
+  { en: "get a sunstroke", ua: "отримати сонячний удар" },
+  { en: "feel sick", ua: "нудить / погано себе почувати" },
+  { en: "my whole body aches", ua: "усе тіло болить" },
+];
+
+const storyBlanks = [
+  { id: 'sb1', answer: 'catch a flu', ph: 'catch a ___' },
+  { id: 'sb2', answer: 'have a sore throat', ph: 'have a sore ___' },
+  { id: 'sb3', answer: 'feel weak', ph: 'feel ___' },
+  { id: 'sb4', answer: 'my whole body aches', ph: '___ whole body ___' },
+  { id: 'sb5', answer: 'feel sick', ph: 'feel ___' },
+  { id: 'sb6', answer: 'the doctor had some tests', ph: 'the doctor had some ___' },
+  { id: 'sb7', answer: 'take pills', ph: 'take ___' },
+  { id: 'sb8', answer: 'feel depressed', ph: 'feel ___' },
+];
+
+// ── TABS ──────────────────────────────────────────────────────────────
+
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.activity').forEach(a => a.classList.remove('active'));
+  const order = ['fill','mcq','match','story'];
+  document.querySelectorAll('.tab')[order.indexOf(id)].classList.add('active');
+  document.getElementById('act-' + id).classList.add('active');
+}
+
+// ── FILL IN THE BLANKS ────────────────────────────────────────────────
+
+let fillIdx = 0;
+const fillState = {};
+
+function renderFill() {
+  const d = fillData[fillIdx];
+  const s = fillState[fillIdx];
+  document.getElementById('fill-prog').textContent = fillIdx + 1 + ' / ' + fillData.length;
+  document.getElementById('fill-card').innerHTML = `
+    <div class="card">
+      <p class="q-number">Question ${fillIdx + 1}</p>
+      <p class="sentence">${d.sentence}</p>
+      <p class="ua-hint">${d.ua}</p>
+      <input type="text" id="fi" placeholder="Type your answer…" value="${s ? s.val : ''}" ${s ? 'disabled' : ''} />
+      <p class="hint-text">Hint: ${d.hint}</p>
+      <button class="btn btn-primary" style="margin-top:12px" onclick="checkFill()" ${s ? 'disabled' : ''}>Check</button>
+      <div class="feedback ${s ? s.cls : ''}" style="${s ? 'display:block' : ''}">${s ? s.msg : ''}</div>
+    </div>`;
+  if (!s) document.getElementById('fi').addEventListener('keydown', e => { if (e.key === 'Enter') checkFill(); });
+}
+
+function checkFill() {
+  const d = fillData[fillIdx];
+  const val = document.getElementById('fi').value.trim().toLowerCase();
+  const ans = d.answer.toLowerCase();
+  const ok = val === ans || (val.length >= 4 && ans.startsWith(val.substring(0,4)));
+  const cls = ok ? 'correct' : 'wrong';
+  const msg = ok ? '✓ Correct!' : '✗ Answer: ' + d.answer;
+  fillState[fillIdx] = { val: document.getElementById('fi').value.trim(), cls, msg };
+  renderFill();
+}
+
+function fillNav(dir) {
+  fillIdx = Math.max(0, Math.min(fillData.length - 1, fillIdx + dir));
+  renderFill();
+}
+
+// ── MCQ ────────────────────────────────────────────────────────────────
+
+let mcqIdx = 0;
+const mcqState = {};
+
+function renderMcq() {
+  const d = mcqData[mcqIdx];
+  const s = mcqState[mcqIdx];
+  document.getElementById('mcq-prog').textContent = mcqIdx + 1 + ' / ' + mcqData.length;
+  const opts = d.opts.map((o, i) => {
+    let cls = '';
+    if (s !== undefined) {
+      if (i === d.ans) cls = 'correct-ans';
+      else if (i === s && s !== d.ans) cls = 'wrong-ans';
+    }
+    return `<button class="opt-btn ${cls}" onclick="checkMcq(${i})" ${s !== undefined ? 'disabled' : ''}>${o}</button>`;
+  }).join('');
+  const fb = s !== undefined
+    ? `<div class="feedback ${s === d.ans ? 'correct' : 'wrong'}" style="display:block">${s === d.ans ? '✓ Correct!' : '✗ Answer: ' + d.opts[d.ans]}</div>`
+    : '';
+  document.getElementById('mcq-card').innerHTML = `
+    <div class="card">
+      <p class="q-number">Situation ${mcqIdx + 1}</p>
+      <div class="situation-box">"${d.q}"</div>
+      <p class="stem">${d.stem}</p>
+      <div class="options">${opts}</div>
+      ${fb}
+    </div>`;
+}
+
+function checkMcq(i) { mcqState[mcqIdx] = i; renderMcq(); }
+function mcqNav(dir) { mcqIdx = Math.max(0, Math.min(mcqData.length - 1, mcqIdx + dir)); renderMcq(); }
+
+// ── MATCHING ───────────────────────────────────────────────────────────
+
+let mSel = null, mDone = new Set();
+
+function initMatch() {
+  mSel = null; mDone = new Set();
+  const shuffled = [...matchPairs].sort(() => Math.random() - 0.5);
+  document.getElementById('match-left').innerHTML = matchPairs.map((p,i) =>
+    `<div class="match-item" id="ml${i}" onclick="mClick('en',${i})">${p.en}</div>`
+  ).join('');
+  document.getElementById('match-right').innerHTML = shuffled.map((p,i) => {
+    const orig = matchPairs.findIndex(x => x.ua === p.ua);
+    return `<div class="match-item" id="mr${i}" data-orig="${orig}" onclick="mClick('ua',${i})">${p.ua}</div>`;
+  }).join('');
+  document.getElementById('match-score').textContent = '';
+}
+
+function mClick(side, idx) {
+  if (!mSel) {
+    mSel = { side, idx };
+    document.getElementById(side === 'en' ? 'ml'+idx : 'mr'+idx).classList.add('selected');
+    return;
+  }
+  if (mSel.side === side) {
+    document.querySelectorAll('.match-item.selected').forEach(e => e.classList.remove('selected'));
+    mSel = { side, idx };
+    document.getElementById(side === 'en' ? 'ml'+idx : 'mr'+idx).classList.add('selected');
+    return;
+  }
+  const enIdx = mSel.side === 'en' ? mSel.idx : idx;
+  const uaEl = mSel.side === 'ua' ? document.getElementById('mr'+mSel.idx) : document.getElementById('mr'+idx);
+  const correct = enIdx === parseInt(uaEl.dataset.orig);
+  const enEl = document.getElementById('ml'+enIdx);
+  if (correct) {
+    enEl.classList.remove('selected'); enEl.classList.add('matched');
+    uaEl.classList.remove('selected'); uaEl.classList.add('matched');
+    mDone.add(enIdx);
+    document.getElementById('match-score').textContent = mDone.size + ' / ' + matchPairs.length + ' matched' + (mDone.size === matchPairs.length ? ' — Well done! 🎉' : '');
+  } else {
+    enEl.classList.remove('selected'); enEl.classList.add('error');
+    uaEl.classList.remove('selected'); uaEl.classList.add('error');
+    setTimeout(() => { enEl.classList.remove('error'); uaEl.classList.remove('error'); }, 700);
+  }
+  mSel = null;
+}
+
+// ── STORY ──────────────────────────────────────────────────────────────
+
+function buildStory() {
+  const inputs = id => `<input class="story-input" id="${id}" placeholder="${storyBlanks.find(b=>b.id===id).ph}" autocomplete="off" />`;
+  document.getElementById('story-body').innerHTML =
+    `Last winter, Paul decided to go jogging in the rain and managed to ${inputs('sb1')}. The next morning he woke up and noticed he had started to ${inputs('sb2')} and could barely speak. He also began to ${inputs('sb3')} and could hardly get out of bed. By the afternoon, ${inputs('sb4')} so badly that he called his doctor. On the phone, Paul told the doctor he was starting to ${inputs('sb5')} and couldn't eat anything. The doctor asked him to come in, and ${inputs('sb6')} to check for infection. The results showed a bacterial infection, so the doctor told Paul to ${inputs('sb7')} twice a day for a week. After spending so many days at home alone, Paul started to ${inputs('sb8')} — he missed his friends and the sunshine.`;
+  document.getElementById('story-score').textContent = '';
+  document.getElementById('story-fb').style.display = 'none';
+  document.getElementById('story-fb').className = 'feedback';
+}
+
+function checkStory() {
+  let correct = 0;
+  storyBlanks.forEach(b => {
+    const el = document.getElementById(b.id);
+    const val = el.value.trim().toLowerCase();
+    const ans = b.answer.toLowerCase();
+    const ok = val === ans || (val.length >= 5 && ans.startsWith(val.substring(0,5)));
+    el.classList.remove('correct-s','wrong-s');
+    el.classList.add(ok ? 'correct-s' : 'wrong-s');
+    if (!ok) el.placeholder = b.answer;
+    if (ok) correct++;
+  });
+  const fb = document.getElementById('story-fb');
+  fb.className = 'feedback ' + (correct === storyBlanks.length ? 'correct' : 'wrong');
+  fb.style.display = 'block';
+  fb.textContent = correct === storyBlanks.length
+    ? '✓ Perfect — all 8 correct! Great work!'
+    : correct + ' / ' + storyBlanks.length + ' correct. Red fields show the correct answers as placeholders.';
+  document.getElementById('story-score').textContent = correct + ' / ' + storyBlanks.length;
+}
+
+function resetStory() { buildStory(); }
+
+// ── INIT ──────────────────────────────────────────────────────────────
+renderFill();
+renderMcq();
+initMatch();
+buildStory();
+</script>
+</body>
+</html>
